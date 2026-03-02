@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>minitest</title>
+</head>
+<body>
+    <script>
+        let products = [
+            {id: "P01", name: "Macbook Pro M3", price: 2000, cagetory: "Laptop", inStock: true},
+            {id: "P02", name: "Chuột không dây Logitech", price: 45, cagetory: "Phụ kiện", inStock: true},
+            {id: "P03", name: "Bàn phím cơ Keychron", price: 95, cagetory: "Phụ kiện", inStock: false},
+            {id: "P04", name: "Màn hình Dell UltraSharp", price: 450, cagetory: "Màn hình", inStock: true},
+            {id: "P05", name: "Tai nghe Sony WH-1000XM5", price: 350, cagetory: "Phụ kiện", inStock: true},
+        ];
+        
+        let inStockProducts = products.filter(product => product.inStock);
+        inStockProducts.sort((a, b) => b.price - a.price);
+        console.log(inStockProducts);
+
+        let accessoryProducts = products.filter(product => product.category === "Phụ kiện");
+        let accessoryProductNames = accessoryProducts.map(product => product.name);
+        console.log(accessoryProductNames);
+
+        let totalValue = inStockProducts.reduce((total, product) => total + product.price, 0);
+        console.log(totalValue);        
+    </script>
+</body>
+</html>
